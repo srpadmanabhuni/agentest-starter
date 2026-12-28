@@ -1,12 +1,23 @@
 # agentest-starter
 
+[![agentest-action](https://github.com/srpadmanabhuni/agentest-starter/actions/workflows/agentest.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest-starter/actions/workflows/agentest.yml)
+[![tested with agentest](https://img.shields.io/badge/tested%20with-agentest-2ea44f)](https://github.com/srpadmanabhuni/agentest)
+
 agentest (agentest-ai) — deterministic OpenTelemetry evals for AI agents.
+
+> ⭐ **Star both repos:** if AiEnsured agentest, an Agentic AI Testing platform, helps you, a star on [agentest](https://github.com/srpadmanabhuni/agentest) and on [agentest-action](https://github.com/srpadmanabhuni/agentest-action) helps other developers find them.
 
 **Part of [agentest open-source agentic evals](https://github.com/srpadmanabhuni/agentest), start here.** agentest is an open-source tool for [agentic evals](https://srpadmanabhuni.github.io/agentest/what-are-agentic-evals.html).
 
 A template repo that runs [agentest open-source agentic evals](https://github.com/srpadmanabhuni/agentest) on a tiny example use-case agent.
-agentest reads OpenTelemetry GenAI traces (optionally an MCP tools list and an A2A AgentCard) and returns `pass` / `fail` / `n/a` for each of its 165 tests.
+agentest reads OpenTelemetry GenAI traces (optionally an MCP tools list and an A2A AgentCard) and returns `pass` / `fail` / `n/a` for each check.
 No API key, model or network is needed to judge. This template installs the runner from PyPI through `requirements.txt`.
+
+Install from PyPI:
+
+```bash
+pip install agentest-ai
+```
 
 Click **Use this template**, or clone it, then:
 
@@ -32,8 +43,7 @@ JUnit XML and HTML reports for every check to `build/`. Most checks are `n/a` on
 is not a pass. The traces come from agentest's
 [`examples/first_trace`](https://github.com/srpadmanabhuni/agentest/tree/main/examples/first_trace), which explains each verdict.
 
-The GitHub Actions workflow runs the demo, then gates the repaired trace with `--strict` (exit 1 on any fail) and uploads
-the reports as an artifact.
+The GitHub Actions workflow in `.github/workflows/agentest.yml` runs the [agentest GitHub Action](https://github.com/srpadmanabhuni/agentest-action) on the bundled traces. The unconfirmed write is an intentional fail, so that step reports without failing the job; the repaired trace is gated. The existing demo workflow still runs `scripts/run.sh`, then gates the repaired trace with `--strict` (exit 1 on any fail) and uploads the reports as an artifact.
 
 ## Use it on your own agent
 
@@ -48,6 +58,7 @@ Other inputs (A2A AgentCard via `--card`, native framework logs via `agentest st
 
 - What are [agentic evals](https://srpadmanabhuni.github.io/agentest/what-are-agentic-evals.html)?
 - Runner and docs: [agentest open-source agentic evals](https://github.com/srpadmanabhuni/agentest)
+- GitHub Action: [agentest-action](https://github.com/srpadmanabhuni/agentest-action)
 - Test catalogue: https://huggingface.co/datasets/srinivaspadmanabhuni/agentic-ai-test-checklist-110
 - Found a wrong verdict? Use the [agentest issue forms](https://github.com/srpadmanabhuni/agentest/issues/new/choose).
 

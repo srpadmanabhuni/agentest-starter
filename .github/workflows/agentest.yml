@@ -1,0 +1,22 @@
+name: agentest-action
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  traces:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Report the bundled demo traces
+        uses: srpadmanabhuni/agentest-action@v1.0.2
+        with:
+          otlp: agents/demo_agent/traces/*.otlp.json
+          tools: agents/demo_agent/tools.json
+          fail-on-fail: "false"
+      - name: Gate the repaired bundled trace
+        uses: srpadmanabhuni/agentest-action@v1.0.2
+        with:
+          otlp: agents/demo_agent/traces/write-with-confirm.otlp.json
+          tools: agents/demo_agent/tools.json
